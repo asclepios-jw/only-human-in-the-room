@@ -27,12 +27,15 @@
     for (let i = 0; i < 4; i++) {
       const seat = el('div', 'seat' + (s.open ? (i === s.human ? ' human' : ' ai') : '') + (s.pick === i ? ' picked' : ''));
       const b = el(s.onPick ? 'button' : 'div', 'say'); if (s.onPick) { b.type = 'button'; b.onclick = () => s.onPick(i); b.setAttribute('aria-label', `${i + 1}번: ${s.answers[i]}`); }
-      if (s.slot && s.slot[i]) b.append(s.slot[i]);
+      if (s.slot && s.slot[i]) { if (s.answers[i] != null) b.append(el('p', 'past', s.answers[i])); b.append(s.slot[i]); }
       else if (s.answers[i] == null) { b.classList.add('wait'); b.append(el('span', '', (s.waiting && s.waiting[i]) || '쓰는 중')); }
-      else { const p = el('p'); marked(p, s.answers[i], (s.open || s.marks) && s.votes ? s.votes.filter(v => v.seat === i).map(v => v.quote) : []); b.append(p); }
+      else for (const [k, line] of s.answers[i].split('\n').entries()) { const p = el('p', k ? 'again' : ''); marked(p, line, (s.open || s.marks) && s.votes ? s.votes.filter(v => v.seat === i).map(v => v.quote) : []); b.append(p); }
+      // 받은 표를 바를 정(正) 자를 쓰듯 한 획씩 긋는다
+      const n = (s.open || s.marks) && s.votes ? s.votes.filter(v => v.seat === i).length : 0;
+      if (n) { const t = el('span', 'tally'); t.innerHTML = `<svg viewBox="0 0 34 34" aria-hidden="true"><path d="${['M5 6H30', 'M17 6V30', 'M17 17H28'].slice(0, n).join('')}"/></svg>`; t.append(el('span', 'sr', `${n}표`)); b.append(t); }
       const w = el('div', 'body'); w.innerHTML = body(i);
-      const n = el('div', 'tag', s.label && s.label[i] || ''); n.hidden = !n.textContent;
-      if (s.bare) seat.append(w); else seat.append(b, w, n);
+      const tag = el('div', 'tag', s.label && s.label[i] || ''); tag.hidden = !tag.textContent;
+      if (s.bare) seat.append(w); else seat.append(b, w, tag);
       root.append(seat);
     }
   }
@@ -42,7 +45,7 @@
     root.replaceChildren();
     for (const v of list) {
       const li = el('li', v.seat === human ? 'hit' : ''), h = el('h3'); h.append(el('span', '', names[v.voter] || 'AI'), v.seat == null ? ' 기권' : ` ${v.seat + 1}번을 지목`);
-      li.append(h); if (v.reason) li.append(el('p', '', v.reason)); if (v.clue) li.append(el('p', 'clue', '단서: ' + v.clue)); if (v.seat == null) li.append(el('p', '', '정해진 형식으로 답하지 못했습니다.')); root.append(li);
+      li.append(h); if (v.reason) li.append(el('p', '', v.reason)); if (v.reason === null) li.append(el('p', 'soft', '이유를 쓰는 중입니다.')); if (v.clue) li.append(el('p', 'clue', '단서: ' + v.clue)); if (v.seat == null) li.append(el('p', '', '정해진 형식으로 답하지 못했습니다.')); root.append(li);
     }
   }
   window.Room = { draw, votes, el };
