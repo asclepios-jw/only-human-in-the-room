@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나만 사람인 방</title>
+<meta name="description" content="AI 셋 사이에 숨은 사람 역할의 답을 찾는 게임입니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="wall">
+<header><h1>나만 사람인 방</h1><p id="score" role="status"></p></header>
+<div id="ask"><h2 id="q" tabindex="-1"></h2><p id="lead"></p></div>
+<div id="room"></div>
+</section>
+<section id="floor">
+<h2 id="verdict" tabindex="-1" hidden></h2>
+<ul id="votes" hidden></ul>
+<div id="end" hidden></div>
+<div class="act"><button class="go" id="next" type="button" hidden>다음 판</button><button class="plain" id="stop" type="button" hidden>그만하고 결과 보기</button></div>
+<details id="about"><summary>이 게임은 어떻게 만들었나요</summary><div id="how"></div></details>
+</section>
+<script src="rounds.js"></script>
+<script src="room.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

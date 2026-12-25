@@ -1,0 +1,91 @@
+@font-face{font-family:Sign;src:url(fonts/DoHyeon-Regular.woff2) format('woff2')}
+@font-face{font-family:Body;font-weight:400;src:url(fonts/Body-Regular.woff2) format('woff2')}
+@font-face{font-family:Body;font-weight:500;src:url(fonts/Body-Medium.woff2) format('woff2')}
+:root{color-scheme:light;--wall:#a9cfd1;--ink:#1b2425;--sofa:#b23f2c;--sofa2:#8f2f20;--floor:#38271f;--on:#f8ede3;--red:#c22713;--pad:max(16px,4vw)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--floor);color:var(--ink);font:400 17px/1.55 Body,'Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+[hidden]{display:none!important}
+#wall{background:var(--wall);padding:18px var(--pad) 0;position:relative}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;max-width:1240px;margin:0 auto}
+h1{font:400 26px/1.2 Sign,sans-serif;margin:0}
+#score{margin:0}
+#ask{max-width:1240px;margin:clamp(14px,3vh,34px) auto clamp(16px,3vh,34px);text-align:center}
+h2{font:400 clamp(29px,4.4vw,54px)/1.18 Sign,sans-serif;margin:0 0 8px;text-wrap:balance}
+h2:focus{outline:none}
+#ask p{margin:0 auto;max-width:44em}
+#room{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;max-width:1240px;margin:0 auto;position:relative;align-items:end;isolation:isolate}
+/* 소파 */
+#room::before{content:'';position:absolute;z-index:-1;left:-22px;right:-22px;bottom:0;height:128px;background:linear-gradient(var(--sofa2),var(--sofa2)) 0 100%/100% 34px no-repeat,var(--sofa);border-radius:34px 34px 0 0}
+.seat{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.say{font:inherit;color:inherit;text-align:left;width:100%;background:#fff;border:0;border-radius:20px;padding:16px 18px;position:relative;min-height:64px;margin-bottom:22px}
+.say::after{content:'';position:absolute;left:50%;bottom:-15px;margin-left:-11px;border:11px solid transparent;border-top:16px solid #fff;border-bottom:0}
+.say p{margin:0}
+button.say{cursor:pointer;transition:transform .16s}
+button.say:hover{transform:translateY(-5px)}
+.picked .say{box-shadow:0 0 0 4px var(--ink)}
+.wait{color:#566364;text-align:center}
+mark{background:none;color:inherit;text-decoration:underline 3px var(--red);text-underline-offset:4px;text-decoration-skip-ink:none}
+.body{width:min(100%,190px)}
+.who{display:block;width:100%;height:auto;overflow:visible}
+.who text{font:400 34px Sign,sans-serif;fill:#3a2413}
+.box{transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-box:fill-box;transform-origin:center}
+.lamp{fill:#1d1512}
+.face{visibility:hidden}
+.human .face{visibility:visible}
+.human .box{transform:translate(66px,84px) rotate(16deg) scale(.6)}
+.ai .lamp{fill:#ffd76a}
+.tag{position:absolute;bottom:5px;font-weight:500;color:#fff;text-align:center;line-height:1.25;font-size:16px}
+.seat{position:relative}
+.open .who{margin-bottom:0}
+#floor{color:var(--on);padding:26px var(--pad) 40px}
+#floor>*{max-width:1240px;margin-left:auto;margin-right:auto}
+#verdict{font:400 clamp(25px,3vw,36px)/1.25 Sign,sans-serif;margin-top:0;margin-bottom:18px}
+#votes{list-style:none;padding:0;margin-top:0;margin-bottom:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
+#votes h3{font:500 17px/1.4 Body,sans-serif;margin:0 0 4px}
+#votes h3 span{color:#f2c58e}
+#votes p{margin:0 0 4px}
+#votes .clue,.soft{color:#d5bfae}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.go{font:400 21px/1.2 Sign,'Noto Sans KR',sans-serif;color:#2a1a10;background:#e3b06f;border:0;border-radius:6px;min-height:52px;padding:8px 26px;cursor:pointer}
+.go:hover{background:#f1c78d}
+.go:disabled{background:#8d7257;cursor:default}
+.plain{font:500 16px/1.3 Body,sans-serif;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 6px;cursor:pointer}
+#floor a{color:inherit;display:inline-block;padding:9px 0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#floor :focus-visible{outline-color:#fff}
+#about{margin-top:34px}
+#about p{max-width:46em;margin:0 0 10px}
+#about summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:4px;width:max-content;max-width:100%}
+#end h3{font:400 24px/1.3 Sign,sans-serif;margin:26px 0 8px}
+#end p{margin:0 0 8px;max-width:46em}
+#end table{border-collapse:collapse;width:100%;max-width:760px}
+#end th,#end td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid #6a5144;vertical-align:top;font-weight:400}
+#end td:nth-child(2){white-space:nowrap}
+#end thead th{color:#d5bfae}
+#end mark{text-decoration-color:#ff8a72}
+#end ul{padding-left:1.1em;margin:0 0 8px}
+/* 로컬판에서 답 쓰는 말풍선 */
+.say textarea{display:block;width:100%;min-height:112px;border:0;padding:0;resize:none;font:inherit;color:inherit;background:none;outline:none}
+.say:focus-within{box-shadow:0 0 0 4px var(--ink)}
+.say .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#566364}
+.say .foot button{font:400 19px/1.2 Sign,sans-serif;color:#fff;background:var(--ink);border:0;border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+#err{color:#ffb8a6;margin-top:0}
+#err:empty{display:none}
+@media(max-width:900px){
+ #room{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:20px}
+ #room::before{left:calc(-1*var(--pad));right:auto;width:calc(var(--pad) + 62px);top:26px;bottom:0;height:auto;border-radius:0 26px 0 0;background:var(--sofa)}
+ .seat{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:1fr auto;gap:0 18px;align-items:center;height:auto}
+ .say{grid-column:2;grid-row:1;margin:0;padding:14px 16px;align-self:center}
+ .say::after{left:-15px;top:50%;bottom:auto;margin:-11px 0 0;border:11px solid transparent;border-right:16px solid #fff;border-left:0}
+ .body{grid-column:1;grid-row:1/3;width:92px;margin-left:-4px}
+ .tag{position:static;grid-column:2;grid-row:2;color:var(--ink);text-align:left;padding:4px 0 0 16px}
+ #ask{text-align:left}
+ #votes{grid-template-columns:minmax(0,1fr)}
+}
+/* 결과 화면: 말풍선 없이 네 사람만 */
+#room.bare{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;padding-bottom:0}
+#room.bare .seat{display:flex}
+#room.bare .body{width:min(100%,150px);margin:0}
+#room.bare::before{left:max(-22px,-1*var(--pad));right:max(-22px,-1*var(--pad));width:auto;top:auto;height:58%;border-radius:26px 26px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
